@@ -1,0 +1,23 @@
+### Test 1: Create first enrollment (should show INFO log)
+POST http://localhost:5180/api/enrollments
+Content-Type: application/json
+
+{
+  "studentId": "S-001",
+  "courseCode": "CS-101"
+}
+
+### Test 2: Create duplicate enrollment (should show WARNING log)
+POST http://localhost:5180/api/enrollments
+Content-Type: application/json
+
+{
+  "studentId": "S-001",
+  "courseCode": "CS-101"
+}
+
+### Test 3: Get non-existent enrollment (should show WARNING log)
+GET http://localhost:5180/api/enrollments/notexist123
+
+### Test 4: Get all enrollments
+GET http://localhost:5180/api/enrollments

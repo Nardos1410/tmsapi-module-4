@@ -1,0 +1,12 @@
+### Test 1: Anonymous request - Should return 401 Unauthorized
+GET http://localhost:5180/api/assessments/results
+
+### Test 2: Authenticated request - Should return 200 OK with JSON
+GET http://localhost:5180/api/assessments/results
+X-Training-User: student1
+
+### Test 3: Another authenticated user
+GET http://localhost:5180/api/assessments/results
+X-Training-User: john_doe
+### Test worker endpoint
+GET http://localhost:5180/api/enrollments/worker-smoke

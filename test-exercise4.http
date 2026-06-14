@@ -1,0 +1,35 @@
+### Test 1: Create first enrollment (should log INFORMATION)
+POST http://localhost:5180/api/enrollments
+Content-Type: application/json
+
+{
+  "studentId": "S-001",
+  "courseCode": "CS-101"
+}
+
+### Test 2: Create duplicate enrollment (should log WARNING)
+POST http://localhost:5180/api/enrollments
+Content-Type: application/json
+
+{
+  "studentId": "S-001",
+  "courseCode": "CS-101"
+}
+
+### Test 3: Create a different enrollment
+POST http://localhost:5180/api/enrollments
+Content-Type: application/json
+
+{
+  "studentId": "S-002",
+  "courseCode": "CS-102"
+}
+
+### Test 4: Get non-existent enrollment (should log WARNING)
+GET http://localhost:5180/api/enrollments/notexist123
+
+### Test 5: Get all enrollments
+GET http://localhost:5180/api/enrollments
+
+### Test 6: Delete non-existent enrollment (should log WARNING)
+DELETE http://localhost:5180/api/enrollments/notexist123
